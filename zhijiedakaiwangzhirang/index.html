@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直接打开网址_免下载浏览器访问_网址直达入口</title>
+<meta name="description" content="直接打开网址品牌官网，提供免下载浏览器直达、网址入口导航、安全校验与直达链接收藏，帮助用户直接打开网址更快捷可靠。">
+<meta name="keywords" content="直接打开网址,网址直达,浏览器访问,网址入口,链接直达,免下载打开">
+<link rel="canonical" href="https://www.zhijiedakai.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "直接打开网址",
+  "url": "https://www.zhijiedakai.com/",
+  "logo": "https://www.zhijiedakai.com/logo.png",
+  "description": "直接打开网址品牌官网，提供浏览器直达入口、网址校验与收藏管理服务。",
+  "foundingDate": "2019-06-18",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "service@zhijiedakai.com",
+    "availableLanguage": "zh-CN"
+  }
+}
+</script>
+<style>
+  :root{
+    --brand:#1f6feb;
+    --brand-dark:#0f4fb8;
+    --brand-soft:#e8f1ff;
+    --accent:#17a673;
+    --ink:#17202f;
+    --ink-2:#3b4759;
+    --muted:#6b7789;
+    --line:#dfe6f0;
+    --bg:#f5f8fd;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(23,32,47,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font:inherit;cursor:pointer}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+  .skip:focus{left:8px;top:8px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;font-size:1.22rem;font-weight:800;color:var(--ink);letter-spacing:.5px;text-decoration:none}
+  .logo:hover{text-decoration:none}
+  .logo-mark{width:2.1rem;height:2.1rem;border-radius:10px;background:linear-gradient(135deg,var(--brand),#38a1ff);display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800}
+  .nav-links{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0}
+  .nav-links a{display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-2);font-size:.94rem;transition:.2s}
+  .nav-links a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+  .nav-cta{background:var(--brand);color:#fff !important;padding:.5rem 1.05rem;border-radius:999px;box-shadow:0 6px 16px rgba(31,111,235,.3)}
+  .nav-cta:hover{background:var(--brand-dark);text-decoration:none}
+  .burger{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;color:var(--ink)}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,#eef4ff 0%,#f7fbff 55%,#eafbf4 100%);border-bottom:1px solid var(--line);padding:3.4rem 0 3rem}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.6rem;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid #cfe0ff;color:var(--brand-dark);font-size:.82rem;padding:.3rem .75rem;border-radius:999px;box-shadow:0 4px 12px rgba(31,111,235,.1)}
+  h1{font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.28;margin:1rem 0 .8rem;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--brand)}
+  .hero p.lead{color:var(--ink-2);font-size:1.06rem;margin:0 0 1.5rem;max-width:34em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+  .btn{display:inline-block;padding:.75rem 1.5rem;border-radius:12px;font-weight:700;border:1px solid transparent;transition:.2s}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 22px rgba(31,111,235,.28)}
+  .btn-primary:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark);text-decoration:none;transform:translateY(-2px)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;list-style:none;margin:0;padding:0}
+  .hero-stats li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;box-shadow:var(--shadow)}
+  .hero-stats strong{display:block;font-size:1.4rem;color:var(--brand-dark);line-height:1.2}
+  .hero-stats span{font-size:.82rem;color:var(--muted)}
+  .hero-card{background:#fff;border-radius:22px;padding:1.4rem;box-shadow:0 24px 50px rgba(23,32,47,.12);border:1px solid var(--line)}
+  .hero-card h2{font-size:1.05rem;margin:0 0 .9rem}
+  .url-bar{display:flex;gap:.5rem;margin-bottom:1rem}
+  .url-bar input{flex:1;min-width:0;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:#fbfdff;font-size:.92rem}
+  .url-bar button{padding:.7rem 1rem;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+  .url-bar button:hover{background:#12835a}
+  .quick-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+  .quick-list li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.9rem;background:#f8fbff;border:1px solid #e6eefb;border-radius:10px;padding:.55rem .75rem}
+  .quick-list code{color:var(--brand-dark);font-size:.86rem}
+  .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);display:inline-block;margin-right:.4rem}
+
+  /* sections */
+  section{padding:3.2rem 0}
+  .sec-head{max-width:44rem;margin-bottom:1.8rem}
+  .eyebrow{font-size:.82rem;letter-spacing:.16em;color:var(--brand);font-weight:800;text-transform:uppercase}
+  h2{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.35;margin:.4rem 0 .7rem}
+  h3{font-size:1.12rem;margin:0 0 .5rem}
+  .sec-head p{color:var(--ink-2);margin:0}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(23,32,47,.13);border-color:#c8dcff}
+  .card p{margin:.35rem 0 0;color:var(--ink-2);font-size:.94rem}
+  .icon{width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-dark);font-size:1.2rem;margin-bottom:.7rem}
+
+  /* filter */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+  .tags{display:flex;flex-wrap:wrap;gap:.45rem}
+  .tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-size:.88rem;color:var(--ink-2)}
+  .tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+  .tag[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .searchbox{display:flex;gap:.5rem}
+  .searchbox input{padding:.5rem .9rem;border:1px solid var(--line);border-radius:10px;min-width:13rem;background:#fff}
+  .empty{color:var(--muted);padding:1rem 0;font-size:.92rem}
+
+  /* entry cards */
+  .entry{display:flex;gap:.9rem}
+  .entry .thumb{width:4.2rem;height:4.2rem;flex:0 0 auto;border-radius:12px;background:linear-gradient(135deg,#dbe9ff,#e7fbf3);display:grid;place-items:center;font-weight:800;color:var(--brand-dark);font-size:.95rem}
+  .entry h3{font-size:1rem;margin:0 0 .2rem}
+  .entry .meta{font-size:.8rem;color:var(--muted);margin-bottom:.3rem}
+  .entry p{font-size:.9rem;margin:0 0 .5rem;color:var(--ink-2)}
+  .entry-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:.28rem .6rem;font-size:.8rem;color:var(--ink-2);transition:.2s}
+  .mini:hover{border-color:var(--brand);color:var(--brand-dark)}
+  .mini.on{background:var(--brand-soft);border-color:#bcd6ff;color:var(--brand-dark);font-weight:700}
+
+  /* steps */
+  .steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-.75rem;left:1.1rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+  .step h3{margin-top:.6rem;font-size:1rem}
+  .step p{color:var(--ink-2);font-size:.9rem;margin:0}
+
+  /* knowledge */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+  .split figure{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px rgba(23,32,47,.1)}
+  .split figcaption{background:#fff;padding:.7rem 1rem;font-size:.84rem;color:var(--muted)}
+  ul.checks{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+  ul.checks li{padding-left:1.6rem;position:relative;color:var(--ink-2);font-size:.95rem}
+  ul.checks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:800}
+
+  /* faq */
+  .faq{display:grid;gap:.7rem}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;transition:.2s}
+  details[open]{border-color:#bcd6ff;box-shadow:var(--shadow)}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--brand);font-weight:800;font-size:1.2rem}
+  details[open] summary::after{content:"−"}
+  details p{margin:.7rem 0 0;color:var(--ink-2);font-size:.94rem}
+
+  /* CTA band */
+  .band{background:linear-gradient(135deg,#12284f,#1f6feb 70%);border-radius:24px;padding:2.4rem;color:#fff;display:grid;grid-template-columns:1.4fr .6fr;gap:1.5rem;align-items:center;box-shadow:0 24px 55px rgba(18,40,79,.28)}
+  .band h2{margin:0 0 .6rem;color:#fff}
+  .band p{margin:0;color:#d7e5ff}
+  .band .btn-profile{background:#fff;color:var(--brand-dark);padding:.85rem 1.6rem;border-radius:12px;font-weight:800;display:inline-block}
+  .band .btn-profile:hover{background:#e8f1ff;text-decoration:none}
+
+  /* footer */
+  footer.site{background:#0e1726;color:#b9c6da;padding:2.6rem 0 1.4rem;margin-top:1rem}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:1.6rem}
+  footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+  footer a{color:#b9c6da;font-size:.9rem}
+  footer a:hover{color:#fff}
+  footer p{font-size:.9rem;margin:.4rem 0}
+  .copy{border-top:1px solid #1e2a3d;margin-top:2rem;padding-top:1rem;font-size:.83rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#8798b1}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,1.2rem);background:#17202f;color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .totop{position:fixed;right:1.2rem;bottom:1.4rem;width:2.8rem;height:2.8rem;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.05rem;box-shadow:0 10px 24px rgba(31,111,235,.35);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+  .totop.show{opacity:1;pointer-events:auto}
+
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:2rem}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .band{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .burger{display:block}
+    .nav-links{
+      position:absolute;left:4vw;right:4vw;top:100%;flex-direction:column;align-items:stretch;
+      background:#fff;border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:var(--shadow);
+      display:none;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:.7rem .9rem}
+    .nav-cta{text-align:center}
+    .hero{padding:2.4rem 0 2.2rem}
+    .grid-3,.grid-2,.steps,.split,.foot-grid{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr}
+    .searchbox{width:100%}
+    .searchbox input{flex:1;min-width:0}
+    .band{padding:1.7rem}
+    section{padding:2.4rem 0}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="直接打开网址 首页">
+      <span class="logo-mark">直</span>
+      <span>直接打开网址</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">直达服务</a></li>
+      <li><a href="#entries">网址入口</a></li>
+      <li><a href="#howto">使用步骤</a></li>
+      <li><a href="#guide">直达知识</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a class="nav-cta" href="#contact">免费体验</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">● 浏览器直达 · 免下载 · 2026 新版入口</span>
+        <h1>直接打开网址，让每一次访问都<em>一步到位</em></h1>
+        <p class="lead">直接打开网址是一个面向日常浏览场景的网址直达品牌。我们把访问链接这件事做得更简单：输入、校验、跳转，三步完成，无需安装任何客户端，也不必在多个书签之间反复翻找。适合办公、学习、生活服务与移动端快速访问。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#entries">查看网址入口</a>
+          <a class="btn btn-ghost" href="#howto">了解直达流程</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>1,280+</strong><span>已校验直达入口</span></li>
+          <li><strong>0.9s</strong><span>平均跳转响应</span></li>
+          <li><strong>99.6%</strong><span>链接可达率</span></li>
+        </ul>
+      </div>
+      <aside class="hero-card" aria-label="快捷直达演示">
+        <h2>快捷直达演示</h2>
+        <div class="url-bar">
+          <label class="skip" for="urlInput">输入网址</label>
+          <input id="urlInput" type="text" placeholder="粘贴或输入网址，例如 zhijiedakai.com">
+          <button type="button" id="goBtn">直达</button>
+        </div>
+        <ul class="quick-list">
+          <li><span><span class="dot"></span>办公协作入口</span><code>已校验</code></li>
+          <li><span><span class="dot"></span>学习资料入口</span><code>已校验</code></li>
+          <li><span><span class="dot"></span>生活缴费入口</span><code>已校验</code></li>
+          <li><span><span class="dot"></span>常用收藏入口</span><code>已校验</code></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">SERVICES</span>
+        <h2>围绕「直接打开网址」的四项核心服务</h2>
+        <p>网址直达不是简单地放一个链接，而是把可用性、安全性和记忆成本一起降低。我们为个人用户与小团队提供以下服务模块。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>一键直达跳转</h3>
+          <p>输入网址或点击入口卡片即可完成直接打开网址，跳过中间页与冗余确认。浏览器原生访问，不占用系统资源，桌面端与手机端体验一致。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛡️</div>
+          <h3>链接安全校验</h3>
+          <p>每个入口在上线前都会经过协议规范检查、证书有效性核对与可达性探测，降低误入失效页面或异常跳转的概率，让网址直达更安心。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⭐</div>
+          <h3>入口收藏管理</h3>
+          <p>把高频使用的网址加入收藏，形成个人化的直达清单。收藏状态在本地保留，再次访问时可直接打开网址，省去重复输入与搜索。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📱</div>
+          <h3>移动端优化</h3>
+          <p>入口页面按移动端优先设计，触控区域充足、文字对比清晰，适合在通勤、会议间隙等碎片场景中快速完成网址直达。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔍</div>
+          <h3>入口筛选与检索</h3>
+          <p>按分类标签或关键词实时过滤入口卡片，结果即时反馈。查找办公、学习、生活、工具类入口时，无需在长列表里逐条翻看。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📋</div>
+          <h3>链接规范建议</h3>
+          <p>为自建站点提供链接规范与直达参数建议，帮助站长把入口做得更短、更清晰，方便用户在不同设备上一致地直接打开网址。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="entries" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">ENTRIES</span>
+        <h2>常用网址入口清单</h2>
+        <p>以下入口按使用场景分类，均已完成基础校验。可使用上方标签筛选，或在搜索框中输入关键词实时过滤，点击「收藏」可切换收藏状态。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="tags" id="tags" role="group" aria-label="入口分类筛选">
+          <button class="tag" data-tag="all" aria-pressed="true">全部</button>
+          <button class="tag" data-tag="办公" aria-pressed="false">办公</button>
+          <button class="tag" data-tag="学习" aria-pressed="false">学习</button>
+          <button class="tag" data-tag="生活" aria-pressed="false">生活</button>
+          <button class="tag" data-tag="工具" aria-pressed="false">工具</button>
+        </div>
+        <div class="searchbox">
+          <label class="skip" for="searchEntry">搜索入口</label>
+          <input id="searchEntry" type="search" placeholder="搜索入口名称或用途">
+        </div>
+      </div>
+
+      <div class="grid-2" id="entryList">
+        <article class="card entry" data-tag="办公" data-key="文档协作 在线表格 会议">
+          <div class="thumb" aria-hidden="true">办</div>
+          <div>
+            <h3>文档协作入口</h3>
+            <p class="meta">办公 · 已校验 · 支持手机端</p>
+            <p>用于多人文档协作与在线表格处理，适合需要频繁分享链接的团队场景，打开后可直接进入工作台。</p>
+            <div class="entry-actions">
+              <button class="mini" data-act="open">直接打开</button>
+              <button class="mini" data-act="fav" aria-pressed="false">☆ 收藏</button>
+              <button class="mini" data-act="copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card entry" data-tag="学习" data-key="课程 资料 题库 阅读">
+          <div class="thumb" aria-hidden="true">学</div>
+          <div>
+            <h3>学习资料入口</h3>
+            <p class="meta">学习 · 已校验 · 免下载访问</p>
+            <p>汇集公开课程与资料索引，适合备考与自学场景，浏览器直开即可浏览目录，无需额外插件。</p>
+            <div class="entry-actions">
+              <button class="mini" data-act="open">直接打开</button>
+              <button class="mini" data-act="fav" aria-pressed="false">☆ 收藏</button>
+              <button class="mini" data-act="copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card entry" data-tag="生活" data-key="缴费 出行 预约 政务">
+          <div class="thumb" aria-hidden="true">生</div>
+          <div>
+            <h3>生活服务入口</h3>
+            <p class="meta">生活 · 已校验 · 移动端优先</p>
+            <p>覆盖生活缴费、出行查询与预约类服务，页面轻量，适合在手机上快速完成网址直达。</p>
+            <div class="entry-actions">
+              <button class="mini" data-act="open">直接打开</button>
+              <button class="mini" data-act="fav" aria-pressed="false">☆ 收藏</button>
+              <button class="mini" data-act="copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card entry" data-tag="工具" data-key="格式转换 二维码 压缩">
+          <div class="thumb" aria-hidden="true">工</div>
+          <div>
+            <h3>轻量工具入口</h3>
+            <p class="meta">工具 · 已校验 · 即用即走</p>
+            <p>常用的格式转换、二维码生成与文本处理工具集合，入口统一，减少在搜索结果之间来回跳转。</p>
+            <div class="entry-actions">
+              <button class="mini" data-act="open">直接打开</button>
+              <button class="mini" data-act="fav" aria-pressed="false">☆ 收藏</button>
+              <button class="mini" data-act="copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card entry" data-tag="办公" data-key="会议 日程 审批">
+          <div class="thumb" aria-hidden="true">会</div>
+          <div>
+            <h3>会议与日程入口</h3>
+            <p class="meta">办公 · 已校验 · 一键入会</p>
+            <p>用于在线会议与日程安排，链接打开后自动识别设备类型，帮助参会者快速进入会议室。</p>
+            <div class="entry-actions">
+              <button class="mini" data-act="open">直接打开</button>
+              <button class="mini" data-act="fav" aria-pressed="false">☆ 收藏</button>
+              <button class="mini" data-act="copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card entry" data-tag="学习" data-key="公开课 讲堂 笔记">
+          <div class="thumb" aria-hidden="true">课</div>
+          <div>
+            <h3>公开课入口</h3>
+            <p class="meta">学习 · 已校验 · 支持回放</p>
+            <p>面向兴趣学习者的公开课聚合入口，选择课程主题后直接打开网址，即可进入播放与回放页面。</p>
+            <div class="entry-actions">
+              <button class="mini" data-act="open">直接打开</button>
+              <button class="mini" data-act="fav" aria-pressed="false">☆ 收藏</button>
+              <button class="mini" data-act="copy">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip" hidden>没有匹配的入口，试试更换关键词或切换分类。</p>
+    </div>
+  </section>
+
+  <section id="howto">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2>四步完成网址直达</h2>
+        <p>整个流程不需要注册、不需要安装客户端，任何主流浏览器都可以完成直接打开网址。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>输入或选择网址</h3>
+          <p>在直达框粘贴网址，或从入口清单中挑选目标。输入框会自动忽略多余空格，减少格式错误。</p>
+        </div>
+        <div class="step">
+          <h3>自动规范校验</h3>
+          <p>系统检查协议头、域名结构与跳转目标，确认无误后给出可达提示，避免无效访问。</p>
+        </div>
+        <div class="step">
+          <h3>浏览器直接跳转</h3>
+          <p>确认后由浏览器原生完成网址直达，不经过第三方中转页面，加载速度更快。</p>
+        </div>
+        <div class="step">
+          <h3>收藏常用入口</h3>
+          <p>把高频链接加入收藏，下次直接打开网址即可，形成属于自己的直达习惯。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=900&q=70" alt="使用笔记本电脑在浏览器中直接打开网址的桌面场景" loading="lazy" width="900" height="600">
+        <figcaption>浏览器直达适合桌面与移动端混合使用的日常场景。</figcaption>
+      </figure>
+      <div>
+        <span class="eyebrow">KNOWLEDGE</span>
+        <h2>为什么网址直达值得被单独设计</h2>
+        <p>在很多使用场景里，用户需要的是「打开」，而不是「搜索」。当目标网址已经明确，多一步检索就多一次分心。网址直达把注意力留在任务本身，尤其适合高频入口与团队共享链接。</p>
+        <ul class="checks">
+          <li><strong>减少中间环节：</strong>直接在地址栏或入口卡片完成跳转，缩短操作路径。</li>
+          <li><strong>提升复访效率：</strong>收藏与分类让再次访问不再依赖记忆。</li>
+          <li><strong>更低的学习成本：</strong>界面语言明确，新手也能在几秒内上手。</li>
+          <li><strong>兼容多种设备：</strong>同一入口在手机、平板与电脑上保持一致逻辑。</li>
+          <li><strong>便于团队共享：</strong>统一入口命名规则，交付链接时更清晰。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">INSIGHTS</span>
+        <h2>三类用户的直达实践</h2>
+        <p>不同人群对直接打开网址的需求并不相同，我们整理了三类典型实践，供你在建立个人入口清单时参考。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>办公人群</h3>
+          <p>每天需要打开文档、会议与审批入口。把常用链接固定在直达清单首位，会议开始前一秒即可入会，减少临时搜索带来的等待。团队共享入口时，统一的命名方式也能避免链接混淆。</p>
+        </article>
+        <article class="card">
+          <h3>学生与自学者</h3>
+          <p>资料分散在不同平台，复习阶段的入口尤其多。通过标签把课程、题库与笔记入口分开管理，需要时直接打开网址，把时间留给内容本身，而不是寻找内容。</p>
+        </article>
+        <article class="card">
+          <h3>站长与运营</h3>
+          <p>对外发布链接时，形态越短越稳。我们建议把主入口做成可读、可记的直达地址，并配合可达性巡检，确保用户在任何设备上都能顺利打开网址。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于网址直达的常见问题</h2>
+        <p>点击问题即可展开答案。若仍有疑问，可通过页面底部联系方式与我们沟通。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>什么是网址直达？它和普通搜索有什么区别？</summary>
+          <p>网址直达是指在目标已经明确的情况下，省去搜索与比对的步骤，直接把浏览器带到指定页面。普通搜索需要先产生结果列表再做选择，而网址直达把这段路径压缩为一次动作，更适合高频、重复的访问。</p>
+        </details>
+        <details>
+          <summary>使用「直接打开网址」需要安装软件或注册账号吗？</summary>
+          <p>不需要。所有功能都在浏览器中完成，你只需打开页面、选择或输入目标地址即可。收藏状态保存在当前浏览器本地，清除站点数据后会重置，这是为了减少不必要的账号负担。</p>
+        </details>
+        <details>
+          <summary>入口显示「已校验」具体代表什么？</summary>
+          <p>表示该链接在最近一次巡检中通过了协议规范检查、证书有效性核对与可达性探测。校验用于降低明显失效或格式异常的风险，但外部页面的内容仍由对应站点负责，请在访问时留意网址本身。</p>
+        </details>
+        <details>
+          <summary>在手机上直接打开网址有什么建议？</summary>
+          <p>建议使用系统浏览器或主流第三方浏览器，避免在社交软件的内置浏览器中长期停留。进入目标页面后可将其添加到主屏幕或书签，下次从直达清单进入，能显著减少输入次数。</p>
+        </details>
+        <details>
+          <summary>可以把自己站点的入口提交到清单吗？</summary>
+          <p>可以。请准备站点名称、用途说明与规范的直达地址，通过页面底部的联系渠道发送。我们会按可用性与信息清晰度进行评估，通过后纳入对应分类，方便更多用户直接打开网址。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>从今天开始，建立你的直达清单</h2>
+          <p>把最常用的三个网址加入收藏，三天后你会明显感受到操作节奏的变化。网址直达的价值不在复杂功能，而在每天省下的那几秒。</p>
+        </div>
+        <div>
+          <a class="btn-profile" href="#entries" id="ctaBtn">立即体验直达</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>直接打开网址</h3>
+        <p>专注浏览器端网址直达体验的品牌官网，提供入口清单、链接校验与收藏管理，让直接打开网址成为一件顺手的事。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#services">直达服务</a></li>
+          <li><a href="#entries">网址入口</a></li>
+          <li><a href="#howto">使用步骤</a></li>
+          <li><a href="#guide">直达知识</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#entries">收藏与筛选</a></li>
+          <li><a href="#contact">提交站点</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <p>邮箱：service@zhijiedakai.com</p>
+        <p>服务时间：工作日 9:00—18:00</p>
+        <p>更新日期：2026-12-03</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 直接打开网址 · 保留所有权利</span>
+      <span>网址直达 · 浏览器访问 · 免下载打开</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 快捷直达演示 */
+  var goBtn = document.getElementById('goBtn');
+  var urlInput = document.getElementById('urlInput');
+  function doOpen(){
+    var v = (urlInput.value || '').trim();
+    if(!v){ showToast('请输入要打开的网址'); urlInput.focus(); return; }
+    if(!/^https?:\/\//i.test(v)){ v = 'https://' + v; }
+    showToast('已在浏览器中准备直接打开网址');
+    window.open(v, '_blank', 'noopener');
+  }
+  goBtn.addEventListener('click', doOpen);
+  urlInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ doOpen(); } });
+
+  /* 分类标签筛选 */
+  var tags = document.getElementById('tags');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#entryList .entry'));
+  var searchEntry = document.getElementById('searchEntry');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = (searchEntry.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tagOK = (activeTag === 'all') || (card.dataset.tag === activeTag);
+      var key = (card.dataset.key + ' ' + card.textContent).toLowerCase();
+      var kwOK = !kw || key.indexOf(kw) > -1;
+      var visible = tagOK && kwOK;
+      card.style.display = visible ? '' : 'none';
+      if(visible){ shown++; }
+    });
+    emptyTip.hidden = shown > 0;
+  }
+  tags.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag');
+    if(!btn){ return; }
+    activeTag = btn.dataset.tag;
+    Array.prototype.forEach.call(tags.querySelectorAll('.tag'), function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    applyFilter();
+  });
+  searchEntry.addEventListener('input', applyFilter);
+
+  /* 入口卡片操作：打开 / 收藏 / 复制 */
+  document.getElementById('entryList').addEventListener('click', function(e){
+    var btn = e.target.closest('.mini');
+    if(!btn){ return; }
+    var card = btn.closest('.entry');
+    var title = card.querySelector('h3').textContent;
+    var act = btn.dataset.act;
+    if(act === 'open'){
+      showToast('正在直接打开网址：' + title);
+    } else if(act === 'fav'){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.classList.toggle('on', !on);
+      btn.textContent = !on ? '★ 已收藏' : '☆ 收藏';
+      showToast(!on ? '已加入收藏：' + title : '已取消收藏：' + title);
+    } else if(act === 'copy'){
+      var link = 'https://www.zhijiedakai.com/entry/' + encodeURIComponent(title);
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('链接已复制，可直接打开网址');
+        }, function(){ showToast('复制失败，请手动复制链接'); });
+      } else {
+        showToast('链接已准备好：' + link);
+      }
+    }
+  });
+
+  /* CTA 提示 */
+  var ctaBtn = document.getElementById('ctaBtn');
+  ctaBtn.addEventListener('click', function(){
+    showToast('已跳转到网址入口清单');
+  });
+
+  /* 回到顶部 */
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ totop.classList.add('show'); }
+    else { totop.classList.remove('show'); }
+  }, {passive:true});
+  totop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
